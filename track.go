@@ -293,6 +293,11 @@ type TrackEventParamsDefaultProperties struct {
 	// The Google Braid ID. Ex: gbraid123 Leading and trailing whitespace is removed
 	// before validation.
 	Gbraid param.Opt[string] `json:"gbraid,omitzero"`
+	// The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter.
+	// Advertisers add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs.
+	// Sent as `ref_id` on Growth Channel postbacks. Ex: gc_ref_abc123 Leading and
+	// trailing whitespace is removed before validation.
+	GcRefID param.Opt[string] `json:"gc_ref_id,omitzero"`
 	// The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed
 	// before validation.
 	Gclid param.Opt[string] `json:"gclid,omitzero"`
@@ -319,6 +324,19 @@ type TrackEventParamsDefaultProperties struct {
 	// The Impact Click ID. Ex: irclickid123 Leading and trailing whitespace is removed
 	// before validation.
 	Irclickid param.Opt[string] `json:"irclickid,omitzero"`
+	// The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter
+	// under this name only when the link also carries `publisher_id`. Ex: 1001 Leading
+	// and trailing whitespace is removed before validation.
+	KatalysOfferID param.Opt[string] `json:"katalys_offer_id,omitzero"`
+	// The Katalys publisher (affiliate) ID, captured from the `publisher_id`
+	// landing-page parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002
+	// Leading and trailing whitespace is removed before validation.
+	KatalysPublisherID param.Opt[string] `json:"katalys_publisher_id,omitzero"`
+	// The Katalys click (transaction) ID. The Web SDK stores the `transaction_id`
+	// landing-page parameter under this name only when the link also carries
+	// `publisher_id`, so another network's `transaction_id` is not captured. Ex:
+	// ka_tx_abc123 Leading and trailing whitespace is removed before validation.
+	KatalysTransactionID param.Opt[string] `json:"katalys_transaction_id,omitzero"`
 	// The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is
 	// removed before validation.
 	LiFatID param.Opt[string] `json:"li_fat_id,omitzero"`
@@ -369,6 +387,10 @@ type TrackEventParamsDefaultProperties struct {
 	// The referring domain of the current page Leading and trailing whitespace is
 	// removed before validation.
 	ReferringDomain param.Opt[string] `json:"referring_domain,omitzero"`
+	// The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under
+	// this name. Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and
+	// trailing whitespace is removed before validation.
+	RenshuUid param.Opt[string] `json:"renshu_uid,omitzero"`
 	// The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is
 	// removed before validation.
 	Sacid param.Opt[string] `json:"sacid,omitzero"`
@@ -943,7 +965,9 @@ type TrackEventParamsUserProperties struct {
 	FirstName param.Opt[string] `json:"first_name,omitzero"`
 	GadSource param.Opt[string] `json:"gad_source,omitzero"`
 	Gbraid    param.Opt[string] `json:"gbraid,omitzero"`
-	Gclid     param.Opt[string] `json:"gclid,omitzero"`
+	// Leading and trailing whitespace is removed before validation.
+	GcRefID param.Opt[string] `json:"gc_ref_id,omitzero"`
+	Gclid   param.Opt[string] `json:"gclid,omitzero"`
 	// Non-string input is converted to text before validation; clients should send a
 	// string. Leading and trailing whitespace is removed before validation.
 	Gender param.Opt[string] `json:"gender,omitzero"`
@@ -958,6 +982,12 @@ type TrackEventParamsUserProperties struct {
 	Irclickid param.Opt[string] `json:"irclickid,omitzero"`
 	// Leading and trailing whitespace is removed before validation.
 	JobTitle param.Opt[string] `json:"job_title,omitzero"`
+	// Leading and trailing whitespace is removed before validation.
+	KatalysOfferID param.Opt[string] `json:"katalys_offer_id,omitzero"`
+	// Leading and trailing whitespace is removed before validation.
+	KatalysPublisherID param.Opt[string] `json:"katalys_publisher_id,omitzero"`
+	// Leading and trailing whitespace is removed before validation.
+	KatalysTransactionID param.Opt[string] `json:"katalys_transaction_id,omitzero"`
 	// Non-string input is converted to text before validation; clients should send a
 	// string. Leading and trailing whitespace is removed before validation.
 	LastName param.Opt[string] `json:"last_name,omitzero"`
@@ -971,6 +1001,8 @@ type TrackEventParamsUserProperties struct {
 	RdtCid          param.Opt[string] `json:"rdt_cid,omitzero"`
 	Referrer        param.Opt[string] `json:"referrer,omitzero"`
 	ReferringDomain param.Opt[string] `json:"referring_domain,omitzero"`
+	// Leading and trailing whitespace is removed before validation.
+	RenshuUid param.Opt[string] `json:"renshu_uid,omitzero"`
 	// Leading and trailing whitespace is removed before validation.
 	Sacid param.Opt[string] `json:"sacid,omitzero"`
 	Sccid param.Opt[string] `json:"sccid,omitzero"`
