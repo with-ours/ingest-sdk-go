@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.32.0 (2026-11-30)
+
+Full Changelog: [v1.31.0...v1.32.0](https://github.com/with-ours/ingest-sdk-go/compare/v1.31.0...v1.32.0)
+
+### Features
+
+* **api:** API update.
 ## 1.31.0 (2026-11-18)
 
 Full Changelog: [v1.30.0...v1.31.0](https://github.com/with-ours/ingest-sdk-go/compare/v1.30.0...v1.31.0)
